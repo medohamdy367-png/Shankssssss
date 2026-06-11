@@ -471,9 +471,20 @@ h1 span{
 const music=document.getElementById("music");
 const btn=document.getElementById("musicBtn");
 const icon=btn.querySelector("i");
+
+music.addEventListener("error",function(){
+  btn.disabled=true;
+  btn.title="تعذر تحميل الصوت";
+  icon.className="fas fa-exclamation-triangle";
+  console.error("Audio failed to load:",music.error);
+});
+
 btn.onclick=()=>{
   if(music.paused){
-    music.play();
+    music.play().catch(function(err){
+      console.error("Audio playback failed:",err);
+      icon.className="fas fa-exclamation-triangle";
+    });
     icon.className="fas fa-pause";
   }else{
     music.pause();
@@ -481,32 +492,46 @@ btn.onclick=()=>{
   }
 };
 
+/* video error handling */
+const bgVideo=document.getElementById("bg-video");
+bgVideo.addEventListener("error",function(){
+  console.error("Background video failed to load:",bgVideo.error);
+  bgVideo.style.display="none";
+});
+
 /* particles */
 const canvas=document.getElementById("particles");
 const ctx=canvas.getContext("2d");
-let particles=[];
-function resize(){canvas.width=innerWidth;canvas.height=innerHeight;}
-resize();addEventListener("resize",resize);
+if(!ctx){
+  console.error("Canvas 2D context not available");
+}else{
+  let particles=[];
+  function resize(){canvas.width=innerWidth;canvas.height=innerHeight;}
+  resize();addEventListener("resize",resize);
 
-for(let i=0;i<180;i++){
-  particles.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*2,s:Math.random()*0.8});
+  for(let i=0;i<180;i++){
+    particles.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*2,s:Math.random()*0.8});
+  }
+
+  (function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach(p=>{
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle="rgba(255,215,0,0.8)"; // تغيير لون النجوم للذهبي
+      ctx.fill();
+      p.y+=p.s;
+      if(p.y>canvas.height){p.y=0;p.x=Math.random()*canvas.width;}
+    });
+    requestAnimationFrame(animate);
+  })();
 }
 
-(function animate(){
-  ctx.clearRect(0,0,canvas.width,canvas.height);
-  particles.forEach(p=>{
-    ctx.beginPath();
-    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-    ctx.fillStyle="rgba(255,215,0,0.8)"; // تغيير لون النجوم للذهبي
-    ctx.fill();
-    p.y+=p.s;
-    if(p.y>canvas.height){p.y=0;p.x=Math.random()*canvas.width;}
-  });
-  requestAnimationFrame(animate);
-})();
-
 /* المهارات */
-document.querySelectorAll(".skill-bar span").forEach(e=>setTimeout(()=>e.style.width=e.dataset.width,500));
+document.querySelectorAll(".skill-bar span").forEach(function(e){
+  var w=e.dataset.width;
+  if(w){setTimeout(function(){e.style.width=w;},500);}
+});
 </script>
 
 </body>
