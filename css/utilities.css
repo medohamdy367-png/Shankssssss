@@ -1,0 +1,116 @@
+/* ============================================================
+   SHARED UTILITY CLASSES
+   Reusable patterns extracted from duplicated CSS across the site.
+   ============================================================ */
+
+/* --- CSS Custom Properties (Design Tokens) --- */
+:root {
+  --primary: #ffd700;
+  --secondary: #0f0f0f;
+  --accent: #ff8c00;
+  --whatsapp: #25D366;
+
+  /* Derived tokens */
+  --glass-bg: rgba(255, 215, 0, 0.1);
+  --glass-border: rgba(255, 215, 0, 0.2);
+  --glass-border-strong: rgba(255, 215, 0, 0.3);
+  --whatsapp-glass: rgba(37, 211, 102, 0.2);
+  --whatsapp-border: rgba(37, 211, 102, 0.3);
+  --accent-glass: rgba(255, 140, 0, 0.2);
+  --gold-gradient: linear-gradient(45deg, var(--primary), var(--accent));
+
+  /* Glow intensities */
+  --glow-sm: 0 0 30px rgba(255, 215, 0, 0.2);
+  --glow-md: 0 0 40px var(--primary);
+  --glow-lg: 0 0 40px var(--primary), 0 0 80px var(--accent);
+  --glow-xl: 0 0 80px var(--primary), 0 0 150px var(--accent);
+  --glow-gold-soft: 0 0 30px rgba(255, 215, 0, 0.5);
+  --glow-gold-strong: 0 0 50px rgba(255, 215, 0, 0.8);
+}
+
+/* --- Glass Morphism --- */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(5px);
+  border: 1px solid var(--glass-border);
+}
+
+.glass--strong {
+  backdrop-filter: blur(10px);
+  border-color: var(--glass-border-strong);
+}
+
+.glass--whatsapp {
+  background: var(--whatsapp-glass);
+  border-color: var(--whatsapp-border);
+}
+
+.glass--accent {
+  background: var(--accent-glass);
+  border-color: var(--accent);
+}
+
+.glass--channel {
+  background: rgba(255, 215, 0, 0.2);
+  border-color: var(--primary);
+}
+
+.glass--subtle {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(5px);
+}
+
+/* --- Gold Gradient --- */
+.gold-gradient-text {
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 25px rgba(255, 215, 0, 0.5);
+}
+
+.gold-gradient-bg {
+  background: var(--gold-gradient);
+}
+
+/* --- Glow Effects --- */
+.glow-sm  { box-shadow: var(--glow-sm); }
+.glow-md  { box-shadow: var(--glow-md); }
+.glow-lg  { box-shadow: var(--glow-lg); }
+
+/* --- Button Base --- */
+.btn-base {
+  display: inline-block;
+  font-weight: 800;
+  text-decoration: none;
+  color: #fff;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-base:hover {
+  color: #000;
+}
+
+.btn-base:hover i {
+  color: #000;
+}
+
+/* --- Hover Inversion Helpers --- */
+.hover-invert-gold:hover {
+  background: var(--primary);
+  color: #000;
+}
+
+.hover-invert-whatsapp:hover {
+  background: var(--whatsapp);
+  color: #000;
+}
+
+.hover-invert-accent:hover {
+  background: var(--accent);
+  color: #000;
+}
+
+/* --- Icon Colors --- */
+.icon-gold    { color: var(--primary); }
+.icon-whatsapp { color: var(--whatsapp); }
